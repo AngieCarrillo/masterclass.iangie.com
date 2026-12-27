@@ -3,9 +3,10 @@
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const isEs = document.documentElement.lang === 'es';
 
-  // --- COUNTDOWN TIMER to June 9, 2026 9:00 AM PST (UTC-7) ---
-  const eventDate = new Date('2026-06-09T09:00:00-07:00').getTime();
+  // --- COUNTDOWN TIMER to January 9, 2027 9:00 AM PST (UTC-8) ---
+  const eventDate = new Date('2027-01-09T09:00:00-08:00').getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
@@ -16,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('hours').textContent = '00';
       document.getElementById('minutes').textContent = '00';
       document.getElementById('seconds').textContent = '00';
-      document.querySelector('.countdown-label').textContent = "We're live now";
+      document.querySelector('.countdown-label').textContent = isEs ? 'Estamos en vivo' : "We're live now";
       return;
     }
 
@@ -147,6 +148,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (src) {
       vsl.querySelector('.video-placeholder-note')?.remove();
       const playVideo = () => {
+        if (vsl.querySelector('video')) return;
+        if (src.endsWith('.mp4')) {
+          const poster = vsl.querySelector('.video-poster');
+          vsl.innerHTML = '<video src="' + src + '" poster="' + (poster ? poster.src : '') + '" controls playsinline></video>';
+          vsl.querySelector('video').play();
+          return;
+        }
         const sep = src.includes('?') ? '&' : '?';
         vsl.innerHTML = '<iframe src="' + src + sep + 'autoplay=1" title="THE ASK" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       };
@@ -161,9 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.top-nav');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
-      nav.style.background = 'rgba(24, 24, 24, 0.97)';
+      nav.style.background = 'rgba(30, 30, 29, 0.94)';
     } else {
-      nav.style.background = 'rgba(24, 24, 24, 0.92)';
+      nav.style.background = 'rgba(30, 30, 29, 0.82)';
     }
   });
 
